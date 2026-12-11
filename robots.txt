@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /admin-ads.html
+Disallow: /christmas-presents/admin.html
+
+Sitemap: https://REPLACE-WITH-YOUR-DOMAIN/sitemap.xml
