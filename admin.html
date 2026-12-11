@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="sw">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Admin Dashboard | Bongo Vibes Blog</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="admin-body">
+  <header class="simple-header wrap">
+    <a class="brand" href="index.html">
+      <span class="brand-icon">♫</span>
+      <span>Bongo<br><b>Vibes Blog</b><small>Admin workspace</small></span>
+    </a>
+    <div class="admin-shortcuts"><a href="index.html" class="side-link">View website ↗</a><a href="admin-ads.html" class="side-link">Advertising Manager</a><a href="christmas-presents/admin.html" class="side-link">Christmas Admin</a></div>
+  </header>
+
+  <main class="wrap admin-wrap">
+    <section id="loginPanel" class="admin-panel login-panel">
+      <span class="eyebrow">SECURE EDITOR ACCESS</span>
+      <h1>Admin login</h1>
+      <p>Ingia kwa akaunti ya admin uliyoianzisha kwenye Firebase Authentication.</p>
+      <form id="loginForm">
+        <label>Email
+          <input id="email" type="email" required autocomplete="username">
+        </label>
+        <label>Password
+          <input id="password" type="password" required autocomplete="current-password">
+        </label>
+        <button class="btn" type="submit">Login →</button>
+        <p id="loginMessage" class="form-message" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="dashboard" hidden>
+      <div class="admin-title">
+        <div>
+          <span class="eyebrow">BONGO VIBES CMS</span>
+          <h1>Newsroom Dashboard</h1>
+          <p>Andika, hariri na chapisha habari zako.</p>
+        </div>
+        <button id="logoutBtn" class="btn btn-outline" type="button">Logout</button>
+      </div>
+
+      <div class="admin-overview" aria-live="polite"><div class="admin-overview-card"><span>Total articles</span><strong id="statTotalPosts">0</strong></div><div class="admin-overview-card"><span>Published</span><strong id="statPublishedPosts">0</strong></div><div class="admin-overview-card"><span>Drafts</span><strong id="statDraftPosts">0</strong></div><div class="admin-overview-card"><span>Featured</span><strong id="statFeaturedPosts">0</strong></div></div>
+      <div class="admin-columns">
+        <form id="postForm" class="admin-panel">
+          <h2 id="formHeading">➕ Ongeza habari mpya</h2>
+          <input type="hidden" id="postId">
+
+          <label>Kichwa cha habari *
+            <input id="title" required maxlength="120" placeholder="Mfano: Habari kubwa ya leo">
+          </label>
+
+          <label>Muhtasari *
+            <textarea id="excerpt" required maxlength="240" rows="3" placeholder="Eleza habari kwa sentensi chache..."></textarea>
+          </label>
+
+          <div class="form-two">
+            <label>Kundi
+              <select id="category">
+                <option>Music</option>
+                <option>Entertainment</option>
+                <option>Sports</option>
+                <option>Lifestyle</option>
+                <option>Technology</option>
+                <option>Business</option>
+                <option>Education</option>
+                <option>Health</option>
+                <option>Travel</option>
+                <option>World</option>
+                <option>News</option>
+              </select>
+            </label>
+            <label>Mwandishi
+              <input id="author" value="Bongo Vibes Desk" required>
+            </label>
+          </div>
+
+          <label>Image URL ya habari
+            <input id="imageUrl" type="url" placeholder="https://example.com/picha.jpg">
+            <small class="muted">Kwa sasa tumia direct image URL. Firebase Storage inahitaji billing upgrade, kwa hiyo hatutatumia upload mpaka uamue kuiwasha.</small>
+          </label>
+
+          <label>Maudhui ya habari *
+            <textarea id="content" required rows="12" placeholder="Andika habari yako hapa. Unaweza kutumia mistari mipya."></textarea>
+          </label>
+
+          <label class="check-label">
+            <input id="featured" type="checkbox"> Weka kwenye slideshow ya juu / featured
+          </label>
+
+          <label class="check-label">
+            <input id="published" type="checkbox" checked> Chapisha sasa (ondoa tiki kuhifadhi draft)
+          </label>
+
+          <div class="form-actions">
+            <button class="btn" type="submit" id="saveBtn">Publish article →</button>
+            <button class="btn btn-outline" type="button" id="resetBtn">Clear</button>
+          </div>
+          <p id="postMessage" class="form-message" aria-live="polite"></p>
+        </form>
+
+        <section class="admin-panel">
+          <div class="list-heading">
+            <h2>📰 Makala zako</h2>
+            <div class="admin-list-tools"><label for="postFilter">Filter articles</label><select id="postFilter"><option value="all">All articles</option><option value="published">Published</option><option value="draft">Drafts</option><option value="featured">Featured</option></select><button id="refreshBtn" class="text-button" type="button">Refresh ↻</button></div>
+          </div>
+          <div id="adminPosts"><p class="muted">Inapakia...</p></div>
+        </section>
+      </div>
+
+      <!-- ADVERTISING MANAGER: intentionally inside the authenticated dashboard -->
+      <section class="admin-panel" id="advertisingManager">
+        <div class="list-heading">
+          <div>
+            <span class="eyebrow">BONGO VIBES BUSINESS</span>
+            <h2>📢 Advertising Manager</h2>
+            <p>Manage business advertisements and campaigns.</p>
+          </div>
+        </div>
+
+        <div class="ad-stats">
+          <div class="ad-stat"><span>Active campaigns</span><strong id="activeAds">0</strong></div>
+          <div class="ad-stat"><span>Expired campaigns</span><strong id="expiredAds">0</strong></div>
+          <div class="ad-stat"><span>Total campaigns</span><strong id="totalAds">0</strong></div>
+        </div>
+
+        <form id="adForm" class="ad-form">
+          <h3 id="adFormHeading">➕ Create advertisement</h3>
+          <input type="hidden" id="adId">
+
+          <label>Business / Advertiser Name *
+            <input id="adBusiness" required maxlength="100" placeholder="Example: ABC Hotel">
+          </label>
+
+          <label>Advertisement Title *
+            <input id="adTitle" required maxlength="120" placeholder="Discover our services">
+          </label>
+
+          <label>Advertisement Description
+            <textarea id="adDescription" rows="3" maxlength="300" placeholder="Short promotional description"></textarea>
+          </label>
+
+          <label>Banner Image URL *
+            <input id="adImageUrl" type="url" placeholder="https://example.com/banner.jpg">
+            <small class="muted">Paste a direct URL to your banner image. Firebase Storage upload is not enabled.</small>
+          </label>
+
+          <label>Destination URL *
+            <input id="adLink" type="url" placeholder="https://example.com">
+          </label>
+
+          <label>Advertisement Position *
+            <select id="adPosition" required>
+              <option value="top">Top header bar</option>
+              <option value="sidebar">Sidebar</option>
+            </select>
+            <small class="muted">Choose the top header banner or the sidebar advertisement area.</small>
+          </label>
+
+          <div class="form-two">
+            <label>Start Date *<input type="date" id="adStart" required></label>
+            <label>Expiry Date *<input type="date" id="adEnd" required></label>
+          </div>
+
+          <label class="check-label">
+            <input type="checkbox" id="adActive" checked> Activate advertisement
+          </label>
+
+          <div class="form-actions">
+            <button class="btn" id="adSaveBtn" type="submit">Publish advertisement →</button>
+            <button class="btn btn-outline" id="adResetBtn" type="button">Clear</button>
+          </div>
+          <p id="adMessage" class="form-message" aria-live="polite"></p>
+        </form>
+
+        <div class="list-heading request-heading">
+          <div><h3>📨 Tangaza Nasi — Incoming Requests</h3><p>Review business advertising applications submitted from the public website.</p></div>
+          <button class="text-button" id="refreshAdRequests" type="button">Refresh requests ↻</button>
+        </div>
+        <div class="ad-stats request-stats">
+          <div class="ad-stat"><span>Pending requests</span><strong id="pendingAdRequests">0</strong></div>
+          <div class="ad-stat"><span>Reviewed</span><strong id="reviewedAdRequests">0</strong></div>
+          <div class="ad-stat"><span>Converted to ads</span><strong id="convertedAdRequests">0</strong></div>
+        </div>
+        <div id="advertisingRequestList"><p class="muted">Loading advertising requests...</p></div>
+
+        <div class="list-heading">
+          <h3>📋 Advertisements</h3>
+          <button class="text-button" id="refreshAds" type="button">Refresh ↻</button>
+        </div>
+        <div id="advertisementList"><p class="muted">Loading advertisements...</p></div>
+      </section>
+
+      <!-- BATCH 5: MONETIZATION WORKSPACE -->
+      <section class="admin-panel monetization-panel" id="monetizationManager">
+        <div class="list-heading">
+          <div><span class="eyebrow">BONGO VIBES REVENUE</span><h2>💰 Monetization Dashboard</h2><p>Track real money received and manage affiliate recommendations. Amounts are entered manually after verification.</p></div>
+          <button class="text-button" id="refreshMonetization" type="button">Refresh ↻</button>
+        </div>
+        <div class="ad-stats revenue-stats">
+          <div class="ad-stat"><span>Total recorded revenue</span><strong id="revenueTotal">TZS 0</strong></div>
+          <div class="ad-stat"><span>This month</span><strong id="revenueMonth">TZS 0</strong></div>
+          <div class="ad-stat"><span>Affiliate offers live</span><strong id="affiliateCount">0</strong></div>
+        </div>
+        <div class="admin-columns monetization-columns">
+          <form id="revenueForm" class="admin-panel inner-panel">
+            <h3>➕ Record received income</h3>
+            <label>Income source *<select id="revenueSource" required><option value="Direct advertising">Direct advertising</option><option value="Affiliate commission">Affiliate commission</option><option value="Google AdSense">Google AdSense</option><option value="Sponsored content">Sponsored content</option><option value="Other">Other</option></select></label>
+            <label>Amount received (TZS) *<input id="revenueAmount" type="number" min="1" step="1" required placeholder="e.g. 25000"></label>
+            <label>Date received *<input id="revenueDate" type="date" required></label>
+            <label>Reference / note<input id="revenueNote" maxlength="180" placeholder="Optional payment reference or advertiser"></label>
+            <button class="btn" type="submit" id="saveRevenueBtn">Save income record →</button>
+            <p id="revenueMessage" class="form-message" aria-live="polite">Only record money that has actually arrived and been verified.</p>
+          </form>
+          <form id="affiliateForm" class="admin-panel inner-panel">
+            <h3 id="affiliateFormHeading">🔗 Add affiliate recommendation</h3>
+            <input type="hidden" id="affiliateId">
+            <label>Product / service name *<input id="affiliateName" required maxlength="100" placeholder="Product or service name"></label>
+            <label>Short description *<textarea id="affiliateDescription" required maxlength="240" rows="3" placeholder="Explain why readers may find it useful"></textarea></label>
+            <label>Image URL (optional)<input id="affiliateImage" type="url" placeholder="https://..."></label>
+            <label>Affiliate / tracking URL *<input id="affiliateUrl" type="url" required placeholder="https://..."></label>
+            <label>Category<select id="affiliateCategory"><option>Technology</option><option>Learning</option><option>Music</option><option>Fashion</option><option>Travel</option><option>Business</option><option>Other</option></select></label>
+            <label class="check-label"><input id="affiliateActive" type="checkbox" checked> Show publicly</label>
+            <button class="btn" type="submit" id="saveAffiliateBtn">Save recommendation →</button>
+            <button class="btn btn-outline" type="button" id="resetAffiliateBtn">Clear form</button>
+            <p id="affiliateMessage" class="form-message" aria-live="polite">Only add links from programs you have joined and are allowed to promote.</p>
+          </form>
+        </div>
+        <div class="list-heading"><h3>📊 Recorded income</h3><button class="text-button" id="refreshRevenue" type="button">Refresh records ↻</button></div>
+        <div id="revenueList"><p class="muted">Loading income records...</p></div>
+        <div class="list-heading"><h3>🔗 Affiliate recommendations</h3></div>
+        <div id="affiliateAdminList"><p class="muted">Loading recommendations...</p></div>
+        <p class="muted">Revenue records are an internal manual ledger, not bank/mobile-money verification or tax accounting. Affiliate clicks and commissions are not automatically tracked.</p>
+      </section>
+    </section>
+  </main>
+
+  <style>
+    .request-card{border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin:12px 0;background:#fff}
+    .request-card h4{margin:0 0 8px}.request-card p{margin:5px 0;overflow-wrap:anywhere}
+    .request-card .request-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.request-card .request-actions a,.request-card .request-actions button{display:inline-flex;align-items:center;text-decoration:none;padding:9px 12px;border:0;border-radius:8px;cursor:pointer;font-weight:600;font-size:13px}.request-link{background:#e8eef5;color:#102b36}.whatsapp-link{background:#dcfce7;color:#166534}.payment-link{background:#fef3c7;color:#92400e}.paid-request{background:#087f67;color:#fff}.request-card .request-actions button:focus,.request-card .request-actions a:focus{outline:3px solid #f2c66d;outline-offset:2px}
+    .request-card button{padding:9px 12px;border:0;border-radius:8px;cursor:pointer;font-weight:600}
+    .request-card .prepare-request{background:#087f67;color:white}.request-card .review-request{background:#e8eef5;color:#102b36}.request-card .reject-request{background:#fee2e2;color:#991b1b}
+    .request-status{display:inline-block;padding:4px 9px;border-radius:30px;background:#eef2ff;font-size:12px;font-weight:700;text-transform:uppercase}
+    .request-heading{margin-top:28px}
+    .admin-overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 24px}.admin-overview-card{background:#102d25;color:#fff;padding:16px;border-radius:10px}.admin-overview-card span{display:block;font-size:12px;opacity:.8}.admin-overview-card strong{display:block;font-size:26px;margin-top:5px;color:#e9c778}.admin-list-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.admin-list-tools label{font-size:12px}.admin-list-tools select{max-width:150px;padding:8px}@media(max-width:600px){.admin-overview{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
+  <script type="module" src="js/admin.js"></script>
+  <script type="module" src="js/ads-admin.js"></script>
+  <script type="module" src="js/monetization-admin.js"></script>
+</body>
+</html>
