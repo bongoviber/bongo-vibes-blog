@@ -1,0 +1,269 @@
+<!DOCTYPE html><html lang="sw">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+  <meta name="description" content="Bongo Vibes Blog — habari za Tanzania na dunia, Bongo Flava, burudani, michezo, biashara, teknolojia na maisha.">
+  <meta name="theme-color" content="#080d2b">
+  <meta name="color-scheme" content="light">
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+  <link rel="dns-prefetch" href="https://www.gstatic.com">
+  <link rel="dns-prefetch" href="https://firestore.googleapis.com">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Bongo Vibes Blog | Habari, Burudani na Maisha">
+  <meta property="og:description" content="Habari za Tanzania na dunia, muziki, burudani, michezo na teknolojia.">  <title>Bongo Vibes Blog | Habari, Burudani na Maisha</title>  <link rel="stylesheet" href="assets/style.css">
+</head><body><header class="site-header">  <div class="topline">
+    <span id="today"></span>
+    <span>🔥 <b>Trending:</b> Habari mpya, burudani na matukio ya leo</span>
+    <a href="admin.html">Admin login</a>
+  </div>  <div class="brand-row wrap"><a class="brand" href="index.html">
+  <span class="brand-icon">♫</span>
+  <span>
+    Bongo<br>
+    <b>Vibes Blog</b>
+    <small>Music • News • Lifestyle • Tech</small>
+  </span>
+</a>
+<div class="ad-top" id="ad-top" aria-label="Header advertisement">
+  <span>ADVERTISEMENT</span>
+  <b>Promote your brand here</b>
+  <small><a href="advertise.html">Contact us to advertise →</a></small>
+</div>
+
+<a class="advertise-cta" href="advertise.html">📢 Tangaza Nasi</a>
+<label class="search" role="search">
+  <input id="searchInput" type="search" placeholder="Tafuta habari..." aria-label="Tafuta habari">
+  <button id="searchBtn" aria-label="Search">⌕</button>
+</label>
+
+  </div>  <nav class="nav wrap" aria-label="Main navigation">
+    <a class="active" href="index.html">⌂ Home</a>
+<a href="#latest" data-category="Music">Music</a>
+    <a href="#latest" data-category="Entertainment">Entertainment</a>
+    <a href="#latest" data-category="Sports">Sports</a>
+    <a href="#latest" data-category="Lifestyle">Lifestyle</a>
+    <a href="#latest" data-category="Technology">Tech</a>
+    <a href="#latest" data-category="Business">Business</a>
+    <a href="#latest" data-category="World">World</a>
+    <a class="subscribe-nav" href="#newsletter">✉ Subscribe</a>
+<a href="christmas-presents/index.html">Christmas Presents 🎄</a></nav></header>
+<a class="christmas-feature-link" href="christmas-presents/index.html" aria-label="Explore Christmas Presents">
+  <span class="christmas-feature-icon" aria-hidden="true">🎄</span>
+  <span class="christmas-feature-copy"><small>SEASONAL SPECIAL</small><strong>CHRISTMAS PRESENTS</strong><em>Explore the wonderland • Games • Gifts • Music • Surprises</em></span>
+  <span class="christmas-feature-cta">ENTER THE MAGIC <b>→</b></span>
+</a>
+<main>  <!-- HERO SECTION -->  <section class="hero wrap"><div class="hero-copy">
+  <span class="eyebrow">⚡ HABARI ZINAZO TREND</span>
+
+  <h1 id="heroTitle">
+    Bongo na Dunia.<br>
+    <em>Habari kwa wakati!</em>
+  </h1>
+
+  <p id="heroExcerpt">
+    Muziki, burudani, michezo, teknolojia na habari za kimataifa — sehemu moja.
+  </p>
+
+  <a id="heroLink" class="btn" href="#latest">
+    Soma habari <span>→</span>
+  </a>
+
+  <div class="slider-controls">
+    <button id="prevSlide" aria-label="Previous story">‹</button>
+    <div id="dots" class="dots"></div>
+    <button id="nextSlide" aria-label="Next story">›</button>
+  </div>
+</div>
+
+<a id="heroImageLink" class="hero-image" href="#latest">
+  <img
+    id="heroImage"
+    src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1100&q=70"
+    alt="Live music event"
+    fetchpriority="high"
+    decoding="async"
+  >
+  <span class="image-shade"></span>
+  <span class="hero-tag" id="heroCategory">BURUDANI</span>
+</a>
+
+  </section>  <!-- BREAKING NEWS -->  <div class="breaking">
+    <b>BREAKING NEWS</b>
+    <div id="ticker">Karibu Bongo Vibes Blog — habari mpya zinaendelea kupakiwa.</div>
+    <span>● LIVE</span>
+  </div>  <!-- NEWS CONTENT -->  <section class="wrap section-grid"><div class="main-column">
+
+  <div class="section-heading">
+    <div>
+      <span>✦</span>
+      <h2>Habari Maarufu</h2>
+    </div>
+    <a href="#latest">Ona zote →</a>
+  </div>
+
+  <div id="featuredGrid" class="featured-grid">
+    <div class="loading-card">Inapakia habari...</div>
+  </div>
+
+
+  <!-- LATEST ARTICLES -->
+  <div class="section-heading" id="latest">
+    <div>
+      <span>⚡</span>
+      <h2>Habari za Hivi Karibuni</h2>
+    </div>
+    <button class="text-button" id="clearFilter">Clear filter</button>
+  </div>
+
+  <div class="category-pills" id="categoryPills">
+    <button class="selected" data-category="All">Zote</button>
+    <button data-category="Music">Muziki</button>
+    <button data-category="Entertainment">Burudani</button>
+    <button data-category="Sports">Michezo</button>
+    <button data-category="Lifestyle">Maisha</button>
+    <button data-category="Technology">Teknolojia</button>
+    <button data-category="World">Dunia</button>
+    <button data-category="Business">Biashara</button>
+    <button data-category="Education">Elimu</button>
+    <button data-category="Health">Afya</button>
+    <button data-category="Travel">Safari</button>
+    <button data-category="News">Habari</button>
+  </div>
+  <p id="resultsCount" class="meta" aria-live="polite"></p>
+
+  <div id="articlesGrid" class="articles-grid">
+    <div class="loading-card">Inapakia makala...</div>
+  </div>
+
+  <p id="emptyState" class="empty-state" hidden>
+    Hakuna makala zilizopatikana. Jaribu utafutaji au kundi jingine.
+  </p>
+
+</div>
+
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+
+  <div class="side-card">
+    <h3>🏆 Trending sasa</h3>
+    <div id="trendingList">
+      <p class="muted">Habari zinazovuma zitaonekana hapa.</p>
+    </div>
+  </div>
+
+  <div class="side-card purple-card">
+    <span class="eyebrow">JIUNGE NA JAMII</span>
+    <h3>Usipitwe na habari!</h3>
+    <p>Pata makala mpya na habari muhimu kwenye email yako.</p>
+    <a class="btn btn-small" href="#newsletter">Jiunge sasa →</a>
+  </div>
+
+
+
+
+  <!-- BUSINESS ADVERTISEMENT -->
+  <div class="side-card sidebar-ad" id="ad-sidebar">
+    <span class="ad-label">SPONSORED</span>
+
+
+    <h3>Advertise with Bongo Vibes</h3>
+    <p>Promote your products and services to our readers.</p>
+    <a href="advertise.html">Tangaza nasi →</a>
+  </div>
+
+
+  
+
+
+
+
+</aside>
+
+  </section>
+
+  <!-- AFFILIATE / PARTNER RECOMMENDATIONS -->
+  <section class="bongo-deals wrap" id="affiliateRecommendations" hidden>
+    <div class="section-heading"><div><span>✦</span><h2>Mapendekezo ya Washirika</h2></div><span class="affiliate-disclosure">Baadhi ya viungo vinaweza kutupatia kamisheni.</span></div>
+    <div class="deals-grid" id="affiliatePublicGrid"></div>
+  </section>
+
+  <!-- NEWSLETTER -->  <section class="newsletter wrap" id="newsletter"><div>
+  <span class="eyebrow">BONGO VIBES NEWSLETTER</span>
+  <h2>Habari nzuri, moja kwa moja kwako.</h2>
+  <p>Jiandikishe upokee makala mpya. Hakuna spam.</p>
+</div>
+
+<form id="newsletterForm">
+  <input type="email" required placeholder="Email yako">
+  <button class="btn">Subscribe →</button>
+  <small id="newsletterMessage">Huduma ya newsletter bado haijaunganishwa; usajili wa barua pepe haujahifadhiwa kwa sasa.</small>
+</form>
+
+  </section></main><!-- FOOTER --><footer class="footer">  <div class="wrap footer-grid"><div>
+  <a class="brand footer-brand" href="index.html">
+    <span class="brand-icon">♫</span>
+    <span>
+      Bongo<br>
+      <b>Vibes Blog</b>
+      <small>Music • News • Lifestyle • Tech</small>
+    </span>
+  </a>
+
+  <p>
+    Tunakuunganisha na habari, burudani na mawazo yanayobadilisha dunia.
+  </p>
+</div>
+
+<div>
+  <h4>Viungo</h4>
+  <a href="index.html">Home</a>
+  <a href="#latest">Habari</a>
+  <a href="#newsletter">Newsletter</a>
+  <a href="admin.html">Admin</a>
+</div>
+
+<div>
+  <h4>Makundi</h4>
+  <a href="index.html?category=Music#latest">Muziki</a>
+  <a href="index.html?category=Sports#latest">Michezo</a>
+  <a href="index.html?category=Technology#latest">Teknolojia</a>
+  <a href="index.html?category=World#latest">Dunia</a>
+</div>
+
+<div>
+  <h4>Wasiliana</h4>
+  <a href="contact.html">Email &amp; Mawasiliano</a>
+  <span class="footer-note">Viungo vya mitandao ya kijamii vitaongezwa hivi karibuni.</span>
+<a href="about.html">About Us</a>
+<a href="privacy-policy.html">Privacy Policy</a>
+<a href="terms.html">Masharti ya Matumizi</a>
+<a href="editorial-policy.html">Sera ya Uhariri</a>
+<a href="advertising-policy.html">Sera ya Matangazo</a>
+<a href="affiliate-disclosure.html">Affiliate Disclosure</a>
+<a href="contact.html">Contact Us</a>
+<a href="advertise.html">Tangaza Nasi</a>
+</div>
+
+  </div>  <div class="wrap copyright">
+<p>DEVELOPED BY: Lungu Codes</p>
+    © <span id="year"></span> Bongo Vibes Blog. All rights reserved.
+    <span>Made with ♥ in Tanzania</span>
+  </div></footer>
+
+
+
+<script type="module" src="js/main.js"></script>
+<script type="module" src="js/affiliate-public.js"></script>
+
+<script type="module">
+  import { displayAds } from "./js/ads.js";
+
+  displayAds("top");
+  displayAds("sidebar");
+</script>
+</body>
+  </html>
