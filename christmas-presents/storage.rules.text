@@ -1,0 +1,18 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isChristmasAdmin() {
+      return request.auth != null
+        && request.auth.uid == 'rjvTKRDCOZdEW5ks2p4aDrtJVzn1';
+    }
+
+    // Images used by public Christmas stories, lists and gift ideas.
+    match /christmas-content/{fileName} {
+      allow read: if true;
+      allow create, update: if isChristmasAdmin()
+        && request.resource.size < 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+      allow delete: if isChristmasAdmin();
+    }
+  }
+}
