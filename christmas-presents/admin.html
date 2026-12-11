@@ -1,455 +1,125 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Christmas Presents | Admin</title>
-<link rel="stylesheet" href="style.css">
-
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+  <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#09221d">
+<title>Christmas Admin Dashboard | Bongo Vibes Blog</title><link rel="stylesheet" href="style.css">
 <style>
-body {
-  margin: 0;
-  padding: 20px;
-  background: #f5f0e5;
-  color: #18382d;
-  font-family: Arial, sans-serif;
-}
-.container {
-  max-width: 950px;
-  margin: auto;
-}
-.panel {
-  background: white;
-  padding: 22px;
-  margin: 18px 0;
-  border: 1px solid #e4d8bd;
-  border-radius: 8px;
-}
-h1, h2 { color: #09221d; }
-input, textarea, select {
-  box-sizing: border-box;
-  width: 100%;
-  padding: 12px;
-  margin: 8px 0;
-  border: 1px solid #ccc;
-  border-radius: 5px;
-}
-textarea { min-height: 120px; }
-button {
-  padding: 11px 16px;
-  margin: 5px 3px 5px 0;
-  border: 0;
-  border-radius: 4px;
-  background: #09221d;
-  color: white;
-  cursor: pointer;
-}
-button.danger { background: #a83232; }
-button.gold { background: #b18b4b; }
-.item {
-  padding: 15px;
-  margin: 12px 0;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  overflow-wrap: anywhere;
-}
-.hidden { display: none; }
-.status { font-size: 14px; margin: 10px 0; }
+:root{--admin-green:#09221d;--admin-gold:#d8b56b;--admin-red:#922f30}
+body{background:#f5f0e5;color:#1e3027}.admin-wrap{max-width:1100px;margin:36px auto 80px;padding:0 18px}.admin-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.admin-top a{color:var(--admin-red);font-weight:800;font-size:12px}.admin-top b{font-size:11px;letter-spacing:1.5px}.admin-card{background:#fffdf7;padding:26px;margin:18px 0;box-shadow:0 14px 42px #10251b10;border:1px solid #e9dfca}.admin-card h1,.admin-card h2,.admin-card h3{font-family:'Playfair Display',serif;color:var(--admin-green)}.admin-card h1{font-size:38px;margin:0 0 8px}.admin-card h2{font-size:26px;margin:4px 0 15px}.admin-card p,.admin-card label{font-size:12px;line-height:1.7;color:#68756d}.admin-card label{display:block;font-size:10px;letter-spacing:1.1px;font-weight:800;margin-top:12px;color:#887043}.admin-card input,.admin-card textarea,.admin-card select{width:100%;padding:12px;margin:6px 0 8px;border:1px solid #d8d0c2;background:#fff;font:13px 'DM Sans',sans-serif;border-radius:2px}.admin-card textarea{resize:vertical}.admin-btn{background:var(--admin-green);color:white;padding:12px 17px;border:0;font-weight:800;font-size:11px;cursor:pointer;margin:7px 5px 5px 0}.admin-btn:hover{background:var(--admin-red)}.admin-btn.red{background:var(--admin-red)}.admin-btn.gold{background:#d8b56b;color:#14251e}.admin-btn:disabled{opacity:.5;cursor:wait}.admin-status{padding:12px;background:#f0eadf;color:#09221d;font-size:12px;line-height:1.6;margin:12px 0}.hidden{display:none!important}.admin-login{max-width:650px;margin:70px auto}.admin-login .admin-card{padding:36px}.admin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:18px 0}.admin-stat{background:#09221d;color:#fff;padding:17px}.admin-stat strong{display:block;font:700 28px 'Playfair Display';color:#e8c982}.admin-stat span{font-size:9px;letter-spacing:1px}.admin-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.check-row{display:flex;align-items:center;gap:9px;margin:12px 0}.check-row input{width:auto;margin:0}.check-row label{margin:0}.admin-item{border-top:1px solid #e8dfd1;padding:15px 0;display:grid;grid-template-columns:1fr auto;gap:15px;align-items:center}.admin-item strong{display:block;color:#09221d;font-size:14px}.admin-item small{display:block;color:#8b7452;font-size:9px;letter-spacing:1px;margin:4px 0}.admin-item p{margin:5px 0;color:#65736a;font-size:11px;white-space:pre-line}.admin-actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}.admin-actions button{padding:8px 10px;border:0;color:#fff;background:#173d31;font-size:10px;font-weight:700;cursor:pointer}.admin-actions .delete{background:#922f30}.admin-actions .draft{background:#a77d36;color:#fff}.admin-help{font-size:10px!important;color:#818981!important}.admin-preview{max-width:110px;max-height:75px;object-fit:cover;border-radius:2px}.wish-admin{display:flex;justify-content:space-between;gap:14px;border-top:1px solid #e8dfd1;padding:14px 0}.wish-admin p{margin:3px 0}.wish-admin small{font-size:10px;color:#997b4b}.section-note{padding:14px;background:#f4eee1;border-left:3px solid #d8b56b;font-size:11px;line-height:1.7;color:#56665c;margin:15px 0}.admin-footer{text-align:center;color:#8a9089;font-size:10px;padding:26px}@media(max-width:700px){.admin-grid{grid-template-columns:1fr 1fr}.admin-form-grid{grid-template-columns:1fr}.admin-card{padding:19px}.admin-card h1{font-size:31px}.admin-item{grid-template-columns:1fr}.admin-actions{justify-content:flex-start}.wish-admin{flex-direction:column}.admin-top b{display:none}}@media(max-width:400px){.admin-grid{grid-template-columns:1fr}}
 </style>
 </head>
-
 <body>
-<div class="container">
-
-<h1>🎄 Christmas Presents Admin</h1>
-<p>Manage your Christmas website content.</p>
-
-<!-- LOGIN -->
-<section id="loginPanel" class="panel">
-  <h2>Admin Login</h2>
-
-  <input id="email" type="email"
-    placeholder="Admin email">
-
-  <input id="password" type="password"
-    placeholder="Password">
-
-  <button id="loginBtn">Sign In</button>
-
-  <p id="loginStatus" class="status"></p>
-</section>
-
-<!-- DASHBOARD -->
-<section id="dashboard" class="hidden">
-
-  <div class="panel">
-    <h2>Welcome, Admin</h2>
-    <button id="logoutBtn" class="danger">Log Out</button>
-    <p id="adminStatus" class="status"></p>
-  </div>
-
-  <!-- CONTENT EDITOR -->
-  <div class="panel">
-    <h2>Add Christmas Content</h2>
-
-    <input id="contentTitle"
-      placeholder="Content title">
-
-    <select id="contentType">
-      <option value="story">Christmas Story</option>
-      <option value="longlist">Gift Ideas</option>
-      <option value="announcement">Announcement</option>
-    </select>
-
-    <input id="imageUrl"
-      placeholder="Image URL (optional)">
-
-    <textarea id="contentBody"
-      placeholder="Write your content here"></textarea>
-
-    <label>
-      <input type="checkbox" id="published"
-        style="width:auto">
-      Publish immediately
-    </label>
-
-    <br>
-
-    <button id="saveBtn" class="gold">
-      Save Content
-    </button>
-
-    <button id="cancelBtn" class="danger">
-      Clear Form
-    </button>
-
-    <p id="saveStatus" class="status"></p>
-  </div>
-
-  <!-- CONTENT LIST -->
-  <div class="panel">
-    <h2>Content Library</h2>
-    <div id="contentList">Loading content...</div>
-  </div>
-
-  <!-- VISITOR WISHES -->
-  <div class="panel">
-    <h2>Visitor Christmas Wishes</h2>
-    <div id="wishList">Loading wishes...</div>
-  </div>
-
-</section>
-</div>
-
-<!-- FIREBASE -->
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-
-<script src="firebase-config.js"></script>
-
+<div class="topline">✦ BONGO VIBES CHRISTMAS PRESENTS · ADMIN STUDIO ✦</div>
+<main class="admin-wrap">
+  <div class="admin-top"><div><a href="index.html">← Christmas Presents</a> &nbsp; <a href="../index.html">Main Website</a> &nbsp; <a href="../admin.html">Blog Admin</a></div><b>BONGO VIBES BLOG</b></div>
+  <section class="admin-login" id="loginPanel"><div class="admin-card"><label>PRIVATE CREATOR SPACE</label><h1>Welcome to your<br><em>Christmas Studio.</em></h1><p>Sign in using the same administrator email and password you use for Bongo Vibes Blog. The Firebase rules also verify the administrator UID.</p><label for="adminEmail">ADMIN EMAIL</label><input id="adminEmail" type="email" autocomplete="username" required placeholder="Your administrator email"><label for="adminPassword">PASSWORD</label><input id="adminPassword" type="password" autocomplete="current-password" required placeholder="Your password"><button class="admin-btn gold" id="loginBtn">Sign in</button><div class="admin-status" id="status">Connect the existing Firebase web configuration to activate the dashboard.</div></div></section>
+  <section class="hidden" id="dashboard">
+    <div class="admin-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><label>YOUR CONTENT CONTROL ROOM</label><h1>Christmas Admin.</h1><p id="who">Signed in administrator</p></div><button class="admin-btn red" id="logoutBtn">Sign out</button></div>
+      <div class="admin-grid"><div class="admin-stat"><strong id="statPublished">0</strong><span>PUBLISHED ITEMS</span></div><div class="admin-stat"><strong id="statDrafts">0</strong><span>DRAFTS</span></div><div class="admin-stat"><strong id="statWishes">0</strong><span>VISITOR WISHES</span></div><div class="admin-stat"><strong id="statPendingWishes">0</strong><span>WISHES TO REVIEW</span></div></div>
+      <div class="section-note">Publish stories, longlists and gift ideas here. Visitors will see published changes automatically through Firestore live updates — no page refresh or HTML editing required.</div>
+    </div>
+ 
+    <section class="admin-card" id="editorCard"><label>CONTENT WORKSHOP</label><h2 id="editorHeading">Create new content</h2>
+      <div class="admin-form-grid"><div><label for="kind">CONTENT TYPE</label><select id="kind"><option value="story">Christmas story</option><option value="longlist">Christmas longlist / favourites</option><option value="gift">Gift idea / surprise</option><option value="experience">Christmas experience</option></select></div><div><label for="title">TITLE</label><input id="title" maxlength="100" placeholder="e.g. 25 thoughtful Christmas gifts"></div></div>
+      <label for="summary">SHORT INTRO / SUMMARY (OPTIONAL)</label><input id="summary" maxlength="180" placeholder="A short line that helps visitors understand this item">
+      <label for="body" id="bodyLabel">FULL CONTENT</label><textarea id="body" rows="8" maxlength="12000" placeholder="For longlists, put each item on a new line. For stories, write the full story. For gifts, describe the idea."></textarea>
+      <label for="imageUrl">IMAGE URL (OPTIONAL)</label><input id="imageUrl" type="url" placeholder="https://example.com/your-image.jpg">
+      <p class="admin-help">Use a direct image URL ending in an image format such as .jpg, .png or .webp. Image uploads are disabled so this project does not require Firebase Storage or a billing upgrade.</p>
+      <div class="check-row"><input id="published" type="checkbox" checked><label for="published">Publish this content immediately</label></div>
+      <button class="admin-btn gold" id="saveBtn">Save and publish</button><button class="admin-btn hidden" id="cancelEditBtn" type="button">Cancel edit</button><div class="admin-status" id="editorStatus" aria-live="polite">Choose a type, add content and publish it.</div>
+    </section>
+ 
+    <section class="admin-card"><label>YOUR LIBRARY</label><h2>Stories, lists & gifts</h2><div class="admin-status" id="contentStatus">Loading your content...</div><div id="contentList"></div></section>
+ 
+    <section class="admin-card" id="musicAdminCard"><label>CHRISTMAS MUSIC CONTROL</label><h2>Manage background songs</h2>
+      <p>Add or change up to 30 songs. Put one song per line using <b>Song title | direct MP3/OGG/WAV URL</b>. Changes are saved to Firebase and update the public music player live.</p>
+      <label for="musicEntries">PLAYLIST (ONE SONG PER LINE)</label>
+      <textarea id="musicEntries" rows="12" spellcheck="false" placeholder="Jingle Bells | https://example.com/jingle-bells.mp3&#10;Silent Night | https://example.com/silent-night.mp3"></textarea>
+      <p class="admin-help">Use a direct HTTPS audio-file URL that ends in .mp3, .ogg or .wav, or a host that serves audio with the correct content type. A YouTube, Spotify, TikTok or ordinary webpage link will not work as an audio source. Only add recordings you have permission to stream.</p>
+      <button class="admin-btn gold" id="saveMusicBtn" type="button">Save and update public music</button>
+      <button class="admin-btn" id="resetMusicBtn" type="button">Load code defaults</button>
+      <div class="admin-status" id="musicAdminStatus" aria-live="polite">Loading playlist settings...</div>
+    </section>
+ 
+    <section class="admin-card"><label>VISITOR COMMUNITY</label><h2>Christmas Wish Wall</h2><p>Visitors submit wishes from the public homepage. Review them here before they appear publicly.</p><div class="admin-status" id="wishAdminStatus">Loading visitor wishes...</div><div id="wishAdminList"></div>
+      <div class="section-note"><b>Wish cleanup:</b> Old approved wishes and old pending wishes can be removed separately. New wishes are protected. Cleanup runs only when you press the button; it does not run in the background.</div>
+      <div class="admin-form-grid"><div><label for="approvedExpiryDays">REMOVE APPROVED WISHES OLDER THAN (DAYS)</label><input id="approvedExpiryDays" type="number" min="1" max="3650" value="90"></div><div><label for="pendingExpiryDays">REMOVE UNAPPROVED WISHES OLDER THAN (DAYS)</label><input id="pendingExpiryDays" type="number" min="1" max="3650" value="30"></div></div>
+      <button class="admin-btn red" id="cleanupWishesBtn" type="button">Run cleanup now</button><div class="admin-status" id="cleanupStatus">Default: approved wishes older than 90 days; pending wishes older than 30 days.</div>
+    </section>
+  </section>
+</main>
+<div class="admin-footer">© <span id="adminYear"></span> Bongo Vibes Blog · Christmas Presents Admin</div>
+<script src="firebase-config.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
 (() => {
-  "use strict";
-
-  const ADMIN_UID = "rjvTKRDCOZdEW5ks2p4aDrtJVzn1";
-
-  const $ = id => document.getElementById(id);
-
-  let auth;
-  let db;
-  let editingId = null;
-  let contentCache = [];
-
-  const loginPanel = $("loginPanel");
-  const dashboard = $("dashboard");
-
-  function message(id, text) {
-    $(id).textContent = text;
+'use strict';
+const ADMIN_UID='rjvTKRDCOZdEW5ks2p4aDrtJVzn1';
+const $=id=>document.getElementById(id);
+$('adminYear').textContent=new Date().getFullYear();
+const loginPanel=$('loginPanel'),dashboard=$('dashboard'),status=$('status');
+const config=window.BV_FIREBASE_CONFIG;
+let auth=null,db=null,editingId=null,currentImageUrl='',contentCache=[],wishCache=[];
+let contentUnsubscribe=null,wishUnsubscribe=null;
+const configured=config&&config.apiKey&&config.apiKey!=='PASTE_YOUR_API_KEY'&&config.projectId&&config.projectId!=='PASTE_YOUR_PROJECT_ID';
+function say(id,message){$(id).textContent=message}
+function safeDate(value){return value&&value.toDate?value.toDate().toLocaleString():''}
+function setEditing(item){editingId=item.id;currentImageUrl=item.imageUrl||'';$('kind').value=item.type||'story';$('title').value=item.title||'';$('summary').value=item.summary||'';$('body').value=item.body||'';$('imageUrl').value=item.imageUrl||'';$('published').checked=item.published!==false;$('editorHeading').textContent='Edit content';$('saveBtn').textContent='Update content';$('cancelEditBtn').classList.remove('hidden');$('editorStatus').textContent='Editing: '+(item.title||'Untitled');$('editorCard').scrollIntoView({behavior:'smooth',block:'start'})}
+function clearEditor(){editingId=null;currentImageUrl='';$('kind').value='story';$('title').value='';$('summary').value='';$('body').value='';$('imageUrl').value='';$('published').checked=true;$('editorHeading').textContent='Create new content';$('saveBtn').textContent='Save and publish';$('cancelEditBtn').classList.add('hidden');$('editorStatus').textContent='Ready for your next Christmas post.'}
+$('cancelEditBtn').addEventListener('click',clearEditor);
+$('kind').addEventListener('change',()=>{const type=$('kind').value;$('bodyLabel').textContent=type==='longlist'?'LIST ITEMS (ONE PER LINE)':'FULL CONTENT / DESCRIPTION';$('body').placeholder=type==='longlist'?'Add one favourite per line...':type==='story'?'Write the complete Christmas story...':'Describe this gift idea or surprise...'});
+function renderContent(){const box=$('contentList');box.innerHTML='';const published=contentCache.filter(x=>x.published!==false).length;$('statPublished').textContent=published;$('statDrafts').textContent=contentCache.length-published;if(!contentCache.length){box.textContent='No content yet. Create your first story, longlist or gift above.';return}
+ contentCache.forEach(item=>{const row=document.createElement('article');row.className='admin-item';const info=document.createElement('div');const title=document.createElement('strong');title.textContent=item.title||'Untitled';const meta=document.createElement('small');meta.textContent=(item.type||'CONTENT').toUpperCase()+' · '+(item.published===false?'DRAFT':'PUBLISHED')+(safeDate(item.updatedAt||item.createdAt)?' · '+safeDate(item.updatedAt||item.createdAt):'');const body=document.createElement('p');body.textContent=(item.body||'').slice(0,220);info.append(title,meta,body);if(item.imageUrl){const img=document.createElement('img');img.className='admin-preview';img.src=item.imageUrl;img.alt='Content image';info.append(img)}
+ const actions=document.createElement('div');actions.className='admin-actions';const edit=document.createElement('button');edit.textContent='Edit';edit.onclick=()=>setEditing(item);const toggle=document.createElement('button');toggle.className='draft';toggle.textContent=item.published===false?'Publish':'Unpublish';toggle.onclick=()=>setPublished(item.id,item.published===false);const del=document.createElement('button');del.className='delete';del.textContent='Delete';del.onclick=()=>deleteItem(item);actions.append(edit,toggle,del);row.append(info,actions);box.append(row)});
+}
+function loadContent(){if(contentUnsubscribe)contentUnsubscribe();contentUnsubscribe=db.collection('christmasContent').onSnapshot(snapshot=>{contentCache=[];const migrations=[];snapshot.forEach(doc=>{const data={id:doc.id,...doc.data()};contentCache.push(data);if(!Object.prototype.hasOwnProperty.call(data,'published'))migrations.push(doc.ref.set({published:true,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}))});contentCache.sort((a,b)=>{const ta=(a.updatedAt&&a.updatedAt.toMillis?a.updatedAt.toMillis():0),tb=(b.updatedAt&&b.updatedAt.toMillis?b.updatedAt.toMillis():0);return tb-ta});renderContent();say('contentStatus',`${contentCache.length} content item(s) in your library. Public visitors see published items only.`);if(migrations.length)Promise.all(migrations).catch(err=>console.warn('Legacy content migration:',err));},error=>say('contentStatus','Could not load content: '+error.message))}
+async function setPublished(id,published){try{await db.collection('christmasContent').doc(id).update({published,updatedAt:firebase.firestore.FieldValue.serverTimestamp()})}catch(error){alert('Could not update publishing status: '+error.message)}}
+async function deleteItem(item){if(!confirm(`Delete “${item.title||'this item'}”? This cannot be undone.`))return;try{await db.collection('christmasContent').doc(item.id).delete();if(editingId===item.id)clearEditor();say('editorStatus','Content deleted.')}catch(error){alert('Delete failed: '+error.message)}}
+$('saveBtn').addEventListener('click',async()=>{const title=$('title').value.trim(),body=$('body').value.trim(),type=$('kind').value,summary=$('summary').value.trim();if(!title||!body){say('editorStatus','Please enter both a title and the content.');return}const button=$('saveBtn');button.disabled=true;say('editorStatus','Saving content...');try{const imageUrl=$('imageUrl').value.trim()||currentImageUrl;if(imageUrl){try{const image=new URL(imageUrl);if(image.protocol!=='https:')throw new Error();}catch(_){say('editorStatus','Image URL must be a valid HTTPS link.');return}}const payload={type,title,summary,body,imageUrl,published:$('published').checked,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:auth.currentUser.uid};if(editingId){await db.collection('christmasContent').doc(editingId).set(payload,{merge:true})}else{payload.createdAt=firebase.firestore.FieldValue.serverTimestamp();payload.createdBy=auth.currentUser.uid;await db.collection('christmasContent').add(payload)}clearEditor();say('editorStatus','Saved successfully. Public pages will update automatically.');}catch(error){say('editorStatus','Save failed: '+error.message)}finally{button.disabled=false}});
+function renderWishes(){const box=$('wishAdminList');box.innerHTML='';const pending=wishCache.filter(x=>x.approved!==true);$('statWishes').textContent=wishCache.length;$('statPendingWishes').textContent=pending.length;if(!wishCache.length){box.textContent='No visitor wishes have arrived yet.';return}wishCache.forEach(item=>{const row=document.createElement('div');row.className='wish-admin';const copy=document.createElement('div');const message=document.createElement('p');message.textContent=item.message||'';const meta=document.createElement('small');meta.textContent=`${item.name||'Visitor'} · ${item.approved?'APPROVED':'AWAITING REVIEW'}${safeDate(item.createdAt)?' · '+safeDate(item.createdAt):''}`;copy.append(message,meta);const actions=document.createElement('div');if(!item.approved){const approve=document.createElement('button');approve.className='admin-btn gold';approve.textContent='Approve';approve.onclick=async()=>{approve.disabled=true;try{await db.collection('christmasWishes').doc(item.id).update({approved:true,reviewedAt:firebase.firestore.FieldValue.serverTimestamp()});say('wishAdminStatus','Wish approved and now visible on the public wall.')}catch(error){say('wishAdminStatus','Approval failed: '+error.message)}finally{approve.disabled=false}};actions.append(approve)}const del=document.createElement('button');del.className='admin-btn red';del.textContent='Delete';del.onclick=async()=>{if(!confirm('Delete this visitor wish?'))return;del.disabled=true;try{await db.collection('christmasWishes').doc(item.id).delete();say('wishAdminStatus','Wish deleted.')}catch(error){say('wishAdminStatus','Delete failed: '+error.message)}finally{del.disabled=false}};actions.append(del);row.append(copy,actions);box.append(row)});say('wishAdminStatus',`${pending.length} wish(es) awaiting review · ${wishCache.length} total submissions.`)}
+function loadWishes(){if(wishUnsubscribe)wishUnsubscribe();wishUnsubscribe=db.collection('christmasWishes').onSnapshot(snapshot=>{wishCache=[];snapshot.forEach(doc=>wishCache.push({id:doc.id,...doc.data()}));wishCache.sort((a,b)=>(b.createdAt&&b.createdAt.toMillis?b.createdAt.toMillis():0)-(a.createdAt&&a.createdAt.toMillis?a.createdAt.toMillis():0));renderWishes()},error=>say('wishAdminStatus','Could not load wishes: '+error.message))}
+async function cleanupOldWishes(){
+  const approvedDays=Number($('approvedExpiryDays').value),pendingDays=Number($('pendingExpiryDays').value);
+  if(!Number.isInteger(approvedDays)||approvedDays<1||approvedDays>3650||!Number.isInteger(pendingDays)||pendingDays<1||pendingDays>3650){say('cleanupStatus','Enter whole numbers from 1 to 3650 days.');retreturn}
+  const cutoffApproved=Date.now()-approvedDays*86400000,cutoffPending=Date.now()-pendingDays*86400000;
+  const targets=wishCache.filter(item=>{const created=item.createdAt&&item.createdAt.toMillis?item.createdAt.toMillis():null;if(!created)return false;return item.approved===true?created<cutoffApproved:created<cutoffPending});
+  if(!targets.length){say('cleanupStatus','Nothing to clean. No wishes are older than the selected limits.');return}
+  if(!confirm(`Delete ${targets.length} old wish(es)? Approved: older than ${approvedDays} days. Pending: older than ${pendingDays} days. Newer wishes and wishes without a valid date will be kept.`))return;
+  const button=$('cleanupWishesBtn');button.disabled=true;say('cleanupStatus',`Removing ${targets.length} old wish(es)...`);
+  try{for(let i=0;i<targets.length;i+=400){const batch=db.batch();targets.slice(i,i+400).forEach(item=>batch.delete(db.collection('christmasWishes').doc(item.id)));await batch.commit()}say('cleanupStatus',`Cleanup complete. Deleted ${targets.length} old wish(es).`)}catch(error){say('cleanupStatus','Cleanup failed: '+error.message)}finally{button.disabled=false}
+}
+function defaultMusicLines(){return (window.BV_MUSIC_TRACKS||[]).map(track=>`${track.title} | ${track.url||''}`).join('\n')}
+function loadMusicSettings(){
+  $('musicEntries').value=defaultMusicLines();
+  db.collection('christmasSettings').doc('music').get().then(doc=>{
+    if(doc.exists&&Array.isArray(doc.data().tracks)) $('musicEntries').value=doc.data().tracks.map(track=>`${track.title||'Christmas song'} | ${track.url||''}`).join('\n');
+    say('musicAdminStatus','Playlist loaded. Add direct audio URLs, then save to update visitors.');
+  }).catch(error=>say('musicAdminStatus','Could not load saved playlist: '+error.message+' — code defaults are shown.'));
+}
+$('resetMusicBtn').addEventListener('click',()=>{$('musicEntries').value=defaultMusicLines();say('musicAdminStatus','Code defaults loaded. Save to publish this playlist.');});
+$('saveMusicBtn').addEventListener('click',async()=>{
+  const lines=$('musicEntries').value.split(/\r?\n/).map(line=>line.trim()).filter(Boolean);
+  if(!lines.length){say('musicAdminStatus','Add at least one song title and URL.');return;}
+  if(lines.length>30){say('musicAdminStatus','Maximum 30 songs.');return;}
+  const tracks=[];
+  for(let i=0;i<lines.length;i++){
+    const split=lines[i].split('|');
+    if(split.length<2){say('musicAdminStatus',`Line ${i+1}: use Song title | direct audio URL.`);return;}
+    const title=split.shift().trim(),url=split.join('|').trim();
+    if(!title){say('musicAdminStatus',`Line ${i+1}: song title is missing.`);return;}
+    if(url){try{const parsed=new URL(url);if(parsed.protocol!=='https:')throw new Error();}catch(_){say('musicAdminStatus',`Line ${i+1}: enter a valid HTTPS direct audio URL (MP3, OGG or WAV).`);return;}}
+    tracks.push({title,url});
   }
-
-  function showDashboard(show) {
-    loginPanel.classList.toggle("hidden", show);
-    dashboard.classList.toggle("hidden", !show);
-  }
-
-  function clearForm() {
-    editingId = null;
-    $("contentTitle").value = "";
-    $("contentType").value = "story";
-    $("imageUrl").value = "";
-    $("contentBody").value = "";
-    $("published").checked = false;
-    $("saveBtn").textContent = "Save Content";
-  }
-
-  function checkAdmin(user) {
-    if (!user) {
-      showDashboard(false);
-      return;
-    }
-
-    if (user.uid !== ADMIN_UID) {
-      auth.signOut();
-      showDashboard(false);
-      message("loginStatus", "This account is not authorized.");
-      return;
-    }
-
-    showDashboard(true);
-    message("adminStatus", "Admin access confirmed.");
-    loadContent();
-    loadWishes();
-  }
-
-  // LOGIN
-  $("loginBtn").addEventListener("click", async () => {
-    const email = $("email").value.trim();
-    const password = $("password").value;
-
-    if (!email || !password) {
-      message("loginStatus", "Enter your email and password.");
-      return;
-    }
-
-    message("loginStatus", "Signing in...");
-
-    try {
-      await auth.signInWithEmailAndPassword(email, password);
-    } catch (error) {
-      message("loginStatus", error.message);
-    }
-  });
-
-  // LOGOUT
-  $("logoutBtn").addEventListener("click", () => {
-    auth.signOut();
-  });
-
-  // SAVE CONTENT
-  $("saveBtn").addEventListener("click", async () => {
-    const user = auth.currentUser;
-
-    if (!user || user.uid !== ADMIN_UID) {
-      message("saveStatus", "Admin access required.");
-      return;
-    }
-
-    const title = $("contentTitle").value.trim();
-    const body = $("contentBody").value.trim();
-
-    if (!title || !body) {
-      message("saveStatus", "Enter a title and content.");
-      return;
-    }
-
-    const data = {
-      title,
-      type: $("contentType").value,
-      body,
-      imageUrl: $("imageUrl").value.trim(),
-      published: $("published").checked,
-      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-    };
-
-    message("saveStatus", "Saving...");
-
-    try {
-      if (editingId) {
-        await db.collection("christmasContent")
-          .doc(editingId).update(data);
-      } else {
-        data.createdAt =
-          firebase.firestore.FieldValue.serverTimestamp();
-
-        await db.collection("christmasContent").add(data);
-      }
-
-      message("saveStatus", "Content saved successfully.");
-      clearForm();
-      loadContent();
-
-    } catch (error) {
-      message("saveStatus", error.message);
-    }
-  });
-
-  $("cancelBtn").addEventListener("click", clearForm);
-
-  // LOAD CONTENT
-  async function loadContent() {
-    try {
-      const snapshot = await db.collection("christmasContent")
-        .orderBy("createdAt", "desc")
-        .get();
-
-      contentCache = snapshot.docs.map(doc => ({
-        id: doc.id,
-        ...doc.data()
-      }));
-
-      renderContent();
-
-    } catch (error) {
-      message("contentList", "Could not load content: " + error.message);
-    }
-  }
-
-  function renderContent() {
-    const list = $("contentList");
-    list.innerHTML = "";
-
-    if (!contentCache.length) {
-      list.textContent = "No content has been added yet.";
-      return;
-    }
-
-    contentCache.forEach(item => {
-      const box = document.createElement("div");
-      box.className = "item";
-
-      const title = document.createElement("h3");
-      title.textContent = item.title || "Untitled";
-
-      const details = document.createElement("p");
-      details.textContent =
-        (item.type || "Content") + " | " +
-        (item.published ? "Published" : "Draft");
-
-      const edit = document.createElement("button");
-      edit.textContent = "Edit";
-      edit.onclick = () => editContent(item.id);
-
-      const publish = document.createElement("button");
-      publish.textContent = item.published ? "Unpublish" : "Publish";
-      publish.onclick = () => togglePublish(item.id, item.published);
-
-      const remove = document.createElement("button");
-      remove.textContent = "Delete";
-      remove.className = "danger";
-      remove.onclick = () => deleteContent(item.id);
-
-      box.append(title, details, edit, publish, remove);
-      list.appendChild(box);
-    });
-  }
-
-  function editContent(id) {
-    const item = contentCache.find(x => x.id === id);
-    if (!item) return;
-
-    editingId = id;
-    $("contentTitle").value = item.title || "";
-    $("contentType").value = item.type || "story";
-    $("imageUrl").value = item.imageUrl || "";
-    $("contentBody").value = item.body || "";
-    $("published").checked = !!item.published;
-    $("saveBtn").textContent = "Update Content";
-
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-
-  async function togglePublish(id, current) {
-    try {
-      await db.collection("christmasContent")
-        .doc(id).update({
-          published: !current,
-          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-        });
-
-      loadContent();
-    } catch (error) {
-      alert(error.message);
-    }
-  }
-
-  async function deleteContent(id) {
-    if (!confirm("Delete this content permanently?")) return;
-
-    try {
-      await db.collection("christmasContent")
-        .doc(id).delete();
-
-      loadContent();
-    } catch (error) {
-      alert(error.message);
-    }
-  }
-
-  // LOAD VISITOR WISHES
-  async function loadWishes() {
-    try {
-      const snapshot = await db.collection("christmasWishes")
-        .orderBy("createdAt", "desc")
-        .get();
-
-      const list = $("wishList");
-      list.innerHTML = "";
-
-      if (snapshot.empty) {
-        list.textContent = "No visitor wishes yet.";
-        return;
-      }
-
-      snapshot.forEach(doc => {
-        const wish = doc.data();
-
-        const box = document.createElement("div");
-        box.className = "item";
-
-        const name = document.createElement("h3");
-        name.textContent = wish.name || "Anonymous";
-
-        const body = document.createElement("p");
-        body.textContent = wish.message || wish.wish || "";
-
-        const remove = document.createElement("button");
-        remove.textContent = "Delete Wish";
-        remove.className = "danger";
-
-        remove.onclick = async () => {
-          if (!confirm("Delete this wish?")) return;
-
-          try {
-            await db.collection("christmasWishes")
-              .doc(doc.id).delete();
-
-            loadWishes();
-          } catch (error) {
-            alert(error.message);
-          }
-        };
-
-        box.append(name, body, remove);
-        list.appendChild(box);
-      });
-
-    } catch (error) {
-      message("wishList", "Could not load wishes: " + error.message);
-    }
-  }
-
-  // FIREBASE INITIALIZATION
-  try {
-    const config = window.BV_FIREBASE_CONFIG;
-
-    if (!config || !config.apiKey || !config.projectId) {
-      throw new Error("Firebase configuration is missing.");
-    }
-
-    firebase.initializeApp(config);
-
-    auth = firebase.auth();
-    db = firebase.firestore();
-
-    auth.onAuthStateChanged(checkAdmin);
-
-  } catch (error) {
-    message("loginStatus", error.message);
-  }
-
+  const btn=$('saveMusicBtn');btn.disabled=true;say('musicAdminStatus','Saving playlist...');
+  try{await db.collection('christmasSettings').doc('music').set({tracks,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:auth.currentUser.uid});say('musicAdminStatus',`Saved ${tracks.length} song(s). The public player will update live.`);}
+  catch(error){say('musicAdminStatus','Could not save playlist: '+error.message+' — check the christmasSettings Firestore rule.');}
+  finally{btn.disabled=false;}
+});
+function connect(){if(!configured){say('status','Firebase configuration is still a template. Paste your Bongo Vibes Blog web configuration into firebase-config.js.');return}try{if(typeof firebase==='undefined'||!firebase.initializeApp){say('status','Firebase SDK did not load. Check your internet connection, then refresh this page.');return}if(!firebase.apps.length)firebase.initializeApp(config);auth=firebase.auth();db=firebase.firestore();if(!auth||!db){say('status','Firebase Authentication or Firestore failed to initialize. Refresh the page and try again.');return}auth.onAuthStateChanged(user=>{if(!user)return;if(user.uid!==ADMIN_UID){say('status','Access denied. This account is not the assigned administrator.');auth.signOut();return}loginPanel.classList.add('hidden');dashboard.classList.remove('hidden');$('who').textContent='Signed in as '+(user.email||'authorized administrator')+' · UID verified';loadContent();loadWishes();loadMusicSettings()})}catch(error){auth=null;db=null;say('status','Firebase could not initialize: '+error.message+'. Check your connection and reload the page.')}}
+$('loginBtn').addEventListener('click',async()=>{if(!configured){say('status','Firebase configuration is missing.');return}if(!auth||typeof auth.signInWithEmailAndPassword!=='function'){say('status','Firebase Authentication is not ready yet. Check your internet connection and refresh Christmas Admin.');return}const email=$('adminEmail').value.trim(),password=$('adminPassword').value;if(!email||!password){say('status','Enter your administrator email and password.');return}const button=$('loginBtn');button.disabled=true;try{await auth.signInWithEmailAndPassword(email,password)}catch(error){say('status','Sign-in failed: '+error.message)}finally{button.disabled=false}});
+$('cleanupWishesBtn').addEventListener('click',cleanupOldWishes);
+$('logoutBtn').addEventListener('click',async()=>{if(contentUnsubscribe)contentUnsubscribe();if(wishUnsubscribe)wishUnsubscribe();await auth.signOut();location.reload()});
+connect();
 })();
 </script>
-
-</body>
-</html>
+</body></html>
