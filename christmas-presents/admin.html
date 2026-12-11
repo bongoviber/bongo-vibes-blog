@@ -80,7 +80,7 @@ function renderWishes(){const box=$('wishAdminList');box.innerHTML='';const pend
 function loadWishes(){if(wishUnsubscribe)wishUnsubscribe();wishUnsubscribe=db.collection('christmasWishes').onSnapshot(snapshot=>{wishCache=[];snapshot.forEach(doc=>wishCache.push({id:doc.id,...doc.data()}));wishCache.sort((a,b)=>(b.createdAt&&b.createdAt.toMillis?b.createdAt.toMillis():0)-(a.createdAt&&a.createdAt.toMillis?a.createdAt.toMillis():0));renderWishes()},error=>say('wishAdminStatus','Could not load wishes: '+error.message))}
 async function cleanupOldWishes(){
   const approvedDays=Number($('approvedExpiryDays').value),pendingDays=Number($('pendingExpiryDays').value);
-  if(!Number.isInteger(approvedDays)||approvedDays<1||approvedDays>3650||!Number.isInteger(pendingDays)||pendingDays<1||pendingDays>3650){say('cleanupStatus','Enter whole numbers from 1 to 3650 days.');retreturn}
+  if(!Number.isInteger(approvedDays)||approvedDays<1||approvedDays>3650||!Number.isInteger(pendingDays)||pendingDays<1||pendingDays>3650){say('cleanupStatus','Enter whole numbers from 1 to 3650 days.');return}
   const cutoffApproved=Date.now()-approvedDays*86400000,cutoffPending=Date.now()-pendingDays*86400000;
   const targets=wishCache.filter(item=>{const created=item.createdAt&&item.createdAt.toMillis?item.createdAt.toMillis():null;if(!created)return false;return item.approved===true?created<cutoffApproved:created<cutoffPending});
   if(!targets.length){say('cleanupStatus','Nothing to clean. No wishes are older than the selected limits.');return}
