@@ -59,8 +59,29 @@ async function loadAffiliates() {
     $("affiliateAdminList").querySelectorAll("[data-delete-affiliate]").forEach(b => b.addEventListener("click", async () => { if(confirm("Delete this recommendation?")){await deleteDoc(doc(db,"affiliateOffers",b.dataset.deleteAffiliate));await loadAffiliates();} }));
   } catch (error) { say("affiliateAdminList", `Could not load recommendations: ${error.message}`); }
 }
-function editAffiliate(id) { const a=affiliateCache.find(x=>x.id===id); if(!a)return; $("affiliateId").value=a.id; $("affiliateName").value=a.name||""; $("affiliateDescription").value=a.description||""; $("affiliateImage").value=a.imageUrl||""; $("affiliateUrl").value=a.url||""; $("affiliateCategory").value=a.category||"Other"; $("affiliateActive").checked=!!a.active; $("affiliateFormHeading").textContent="✏️ Edit affiliate recommendation"; $("saveAffiliateBtn").textContent="Save changes →"; $("affiliateForm").scrollIntoView({behavior:"smooth"}); }
-function resetAffiliate() { $("affiliateForm").reset(); $("affiliateId").value=""; $("affiliateActive").checked=true; $("affiliateFormHeading").textContent="🔗 Add affiliate recommendation"; $("saveAffiliateBtn").textContent="Save recommendation →"; }
+function editAffiliate(id) {
+const a = affiliateCache.find(x => x.id === id);
+if (!a) return;
+
+$("affiliateId").value = a.id;
+$("affiliateName").value = a.name || "";
+$("affiliateDescription").value = a.description || "";
+$("affiliateImage").value = a.imageUrl || "";
+$("affiliateUrl").value = a.url || "";
+$("affiliateCategory").value = a.category || "Other";
+
+$("affiliateNetwork").value = a.network || "MyShopii";
+$("affiliatePrice").value = a.price || "";
+
+$("affiliateActive").checked = !!a.active;
+
+$("affiliateFormHeading").textContent = "✏️ Edit affiliate recommendation";
+$("saveAffiliateBtn").textContent = "Save changes →";
+
+$("affiliateForm").scrollIntoView({ behavior: "smooth" });
+}
+
+
 $("resetAffiliateBtn")?.addEventListener("click", resetAffiliate);
 $("affiliateForm")?.addEventListener("submit", async event => {
   event.preventDefault(); if (!allowed) return;
@@ -68,7 +89,21 @@ $("affiliateForm")?.addEventListener("submit", async event => {
   for (const candidate of [url,imageUrl]) { if(!candidate)continue; let parsed; try{parsed=new URL(candidate);}catch{say("affiliateMessage","Enter valid URLs.");return;} if(!["http:","https:"].includes(parsed.protocol)){say("affiliateMessage","Only HTTP or HTTPS links are allowed.");return;} }
   const button=$("saveAffiliateBtn"); button.disabled=true;
   try {
-    const data={name:$("affiliateName").value.trim(),description:$("affiliateDescription").value.trim(),imageUrl,url,category:$("affiliateCategory").value,active:$("affiliateActive").checked,updatedAt:serverTimestamp()};
+    
+const data = {
+  name: $("affiliateName").value.trim(),
+  description: $("affiliateDescription").value.trim(),
+  imageUrl,
+  url,
+  category: $("affiliateCategory").value,
+  network: $("affiliateNetwork").value,
+  price: Number($("affiliatePrice").value) || 0,
+  currency: "TZS",
+  active: $("affiliateActive").checked,
+  updatedAt: serverTimestamp()
+};
+
+
     const id=$("affiliateId").value;
     if(id) await updateDoc(doc(db,"affiliateOffers",id),data); else await addDoc(collection(db,"affiliateOffers"),{...data,createdAt:serverTimestamp()});
     say("affiliateMessage","Recommendation saved."); resetAffiliate(); await loadAffiliates();
