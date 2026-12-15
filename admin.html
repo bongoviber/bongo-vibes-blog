@@ -222,6 +222,29 @@
             <label>Short description *<textarea id="affiliateDescription" required maxlength="240" rows="3" placeholder="Explain why readers may find it useful"></textarea></label>
             <label>Image URL (optional)<input id="affiliateImage" type="url" placeholder="https://..."></label>
             <label>Affiliate / tracking URL *<input id="affiliateUrl" type="url" required placeholder="https://..."></label>
+
+<!-- Affiliate Network -->
+<label>Affiliate Network
+  <select id="affiliateNetwork">
+    <option value="MyShopii">MyShopii</option>
+    <option value="Jumia">Jumia</option>
+    <option value="Amazon">Amazon</option>
+    <option value="Other">Other Partner</option>
+  </select>
+</label>
+
+<!-- Product Price -->
+<label>Product Price (TZS)
+  <input
+    id="affiliatePrice"
+    type="number"
+    min="0"
+    step="1"
+    placeholder="e.g. 25000"
+  >
+</label>
+
+
             <label>Category<select id="affiliateCategory"><option>Technology</option><option>Learning</option><option>Music</option><option>Fashion</option><option>Travel</option><option>Business</option><option>Other</option></select></label>
             <label class="check-label"><input id="affiliateActive" type="checkbox" checked> Show publicly</label>
             <button class="btn" type="submit" id="saveAffiliateBtn">Save recommendation →</button>
