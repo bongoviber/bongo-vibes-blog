@@ -82,7 +82,23 @@ $("affiliateForm").scrollIntoView({ behavior: "smooth" });
 }
 
 
+
 $("resetAffiliateBtn")?.addEventListener("click", resetAffiliate);
+
+function resetAffiliate() {
+  $("affiliateForm").reset();
+  $("affiliateId").value = "";
+  $("affiliateActive").checked = true;
+
+  $("affiliateNetwork").value = "MyShopii";
+  $("affiliatePrice").value = "";
+
+  $("affiliateFormHeading").textContent = "🔗 Add affiliate recommendation";
+  $("saveAffiliateBtn").textContent = "Save recommendation →";
+}
+
+
+
 $("affiliateForm")?.addEventListener("submit", async event => {
   event.preventDefault(); if (!allowed) return;
   const url=$("affiliateUrl").value.trim(), imageUrl=$("affiliateImage").value.trim();
