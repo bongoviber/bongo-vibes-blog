@@ -1,128 +1,115 @@
-import { auth, db, ADMIN_UID } from "./firebase.js";
-import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { addDoc, collection, deleteDoc, doc, getDocs, orderBy, query, serverTimestamp, updateDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-const $ = id => document.getElementById(id);
-const money = value => new Intl.NumberFormat("en-TZ", { maximumFractionDigits: 0 }).format(Number(value) || 0);
-const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let allowed = false, revenueCache = [], affiliateCache = [];
-const say = (id, text) => { if ($(id)) $(id).textContent = text; };
-const render = (id, html) => { if ($(id)) $(id).innerHTML = html; };
-const today = new Date();
-if ($("revenueDate")) $("revenueDate").value = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}`;
-onAuthStateChanged(auth, user => {
-  allowed = !!user && user.uid === ADMIN_UID;
-  if (allowed) refreshAll();
-  else {
-    say("revenueList", "Admin login required.");
-    say("affiliateAdminList", "Admin login required.");
-  }
-});
-async function refreshAll() { if (!allowed) return; await Promise.all([loadRevenue(), loadAffiliates()]); }
-$("refreshMonetization")?.addEventListener("click", refreshAll);
-$("refreshRevenue")?.addEventListener("click", loadRevenue);
-async function loadRevenue() {
-  if (!allowed) return;
-  say("revenueList", "Loading income records...");
-  try {
-    const snap = await getDocs(query(collection(db, "revenueRecords"), orderBy("receivedAt", "desc")));
-    revenueCache = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    const monthKey = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}`;
-    const total = revenueCache.reduce((sum, r) => sum + Number(r.amount || 0), 0);
-    const month = revenueCache.filter(r => String(r.date || "").startsWith(monthKey)).reduce((sum, r) => sum + Number(r.amount || 0), 0);
-    say("revenueTotal", `TZS ${money(total)}`); say("revenueMonth", `TZS ${money(month)}`);
-    render("revenueList", revenueCache.length ? revenueCache.map(r => `<article class="monetization-row"><div><strong>TZS ${money(r.amount)}</strong><p>${esc(r.source)} · ${esc(r.date)}${r.note ? ` · ${esc(r.note)}` : ""}</p></div><button type="button" data-delete-revenue="${esc(r.id)}" class="danger-small">Delete</button></article>`).join("") : "<p class='muted'>No income recorded yet.</p>");
-    $("revenueList").querySelectorAll("[data-delete-revenue]").forEach(b => b.addEventListener("click", async () => { if (!confirm("Delete this income record?")) return; await deleteDoc(doc(db,"revenueRecords",b.dataset.deleteRevenue)); await loadRevenue(); }));
-  } catch (error) { say("revenueList", `Could not load records: ${error.message}`); }
-}
-$("revenueForm")?.addEventListener("submit", async event => {
-  event.preventDefault(); if (!allowed) return;
-  const amount = Number($("revenueAmount").value), date = $("revenueDate").value;
-  if (!Number.isSafeInteger(amount) || amount <= 0 || !date) { say("revenueMessage", "Enter a valid whole TZS amount and date."); return; }
-  const button = $("saveRevenueBtn"); button.disabled = true;
-  try {
-    await addDoc(collection(db,"revenueRecords"), { source: $("revenueSource").value, amount, date, note: $("revenueNote").value.trim(), receivedAt: serverTimestamp(), createdAt: serverTimestamp() });
-    $("revenueForm").reset(); $("revenueDate").value = date;
-    say("revenueMessage", "Income record saved. Remember: only record money already received and verified."); await loadRevenue();
-  } catch (error) { say("revenueMessage", `Could not save: ${error.message}`); }
-  finally { button.disabled = false; }
-});
-async function loadAffiliates() {
-  if (!allowed) return;
-  say("affiliateAdminList", "Loading recommendations...");
-  try {
-    const snap = await getDocs(query(collection(db,"affiliateOffers"), orderBy("createdAt","desc")));
-    affiliateCache = snap.docs.map(d => ({id:d.id,...d.data()}));
-    say("affiliateCount", affiliateCache.filter(a => a.active).length);
-    render("affiliateAdminList", affiliateCache.length ? affiliateCache.map(a => `<article class="monetization-row"><div><strong>${esc(a.name)}</strong><p>${esc(a.category)} · ${a.active ? "Public" : "Hidden"}</p></div><div class="row-actions"><button type="button" data-edit-affiliate="${esc(a.id)}">Edit</button><button type="button" data-toggle-affiliate="${esc(a.id)}">${a.active ? "Hide" : "Show"}</button><button type="button" data-delete-affiliate="${esc(a.id)}" class="danger-small">Delete</button></div></article>`).join("") : "<p class='muted'>No affiliate recommendations yet.</p>");
-    $("affiliateAdminList").querySelectorAll("[data-edit-affiliate]").forEach(b => b.addEventListener("click", () => editAffiliate(b.dataset.editAffiliate)));
-    $("affiliateAdminList").querySelectorAll("[data-toggle-affiliate]").forEach(b => b.addEventListener("click", async () => { const item=affiliateCache.find(x=>x.id===b.dataset.toggleAffiliate); if(item) { await updateDoc(doc(db,"affiliateOffers",item.id),{active:!item.active,updatedAt:serverTimestamp()}); await loadAffiliates(); } }));
-    $("affiliateAdminList").querySelectorAll("[data-delete-affiliate]").forEach(b => b.addEventListener("click", async () => { if(confirm("Delete this recommendation?")){await deleteDoc(doc(db,"affiliateOffers",b.dataset.deleteAffiliate));await loadAffiliates();} }));
-  } catch (error) { say("affiliateAdminList", `Could not load recommendations: ${error.message}`); }
-}
-function editAffiliate(id) {
-const a = affiliateCache.find(x => x.id === id);
-if (!a) return;
+import { db } from "./firebase.js";
+import {
+  collection, getDocs, query, where
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-$("affiliateId").value = a.id;
-$("affiliateName").value = a.name || "";
-$("affiliateDescription").value = a.description || "";
-$("affiliateImage").value = a.imageUrl || "";
-$("affiliateUrl").value = a.url || "";
-$("affiliateCategory").value = a.category || "Other";
+let feedCache = null;
 
-$("affiliateNetwork").value = a.network || "MyShopii";
-$("affiliatePrice").value = a.price || "";
+const isLive = ad => {
+  const now = Date.now();
+  const start = ad.startAt?.toDate?.().getTime() || 0;
+  const end = ad.endAtExclusive?.toDate?.().getTime() || Infinity;
 
-$("affiliateActive").checked = !!a.active;
-
-$("affiliateFormHeading").textContent = "✏️ Edit affiliate recommendation";
-$("saveAffiliateBtn").textContent = "Save changes →";
-
-$("affiliateForm").scrollIntoView({ behavior: "smooth" });
-}
-
-
-
-$("resetAffiliateBtn")?.addEventListener("click", resetAffiliate);
-
-function resetAffiliate() {
-  $("affiliateForm").reset();
-  $("affiliateId").value = "";
-  $("affiliateActive").checked = true;
-
-  $("affiliateNetwork").value = "MyShopii";
-  $("affiliatePrice").value = "";
-
-  $("affiliateFormHeading").textContent = "🔗 Add affiliate recommendation";
-  $("saveAffiliateBtn").textContent = "Save recommendation →";
-}
-
-
-
-$("affiliateForm")?.addEventListener("submit", async event => {
-  event.preventDefault(); if (!allowed) return;
-  const url=$("affiliateUrl").value.trim(), imageUrl=$("affiliateImage").value.trim();
-  for (const candidate of [url,imageUrl]) { if(!candidate)continue; let parsed; try{parsed=new URL(candidate);}catch{say("affiliateMessage","Enter valid URLs.");return;} if(!["http:","https:"].includes(parsed.protocol)){say("affiliateMessage","Only HTTP or HTTPS links are allowed.");return;} }
-  const button=$("saveAffiliateBtn"); button.disabled=true;
-  try {
-    
-const data = {
-  name: $("affiliateName").value.trim(),
-  description: $("affiliateDescription").value.trim(),
-  imageUrl,
-  url,
-  category: $("affiliateCategory").value,
-  network: $("affiliateNetwork").value,
-  price: Number($("affiliatePrice").value) || 0,
-  currency: "TZS",
-  active: $("affiliateActive").checked,
-  updatedAt: serverTimestamp()
+  return ad.active === true && start <= now && now < end;
 };
 
+export async function getInFeedPromotions() {
+  if (feedCache) return feedCache;
 
-    const id=$("affiliateId").value;
-    if(id) await updateDoc(doc(db,"affiliateOffers",id),data); else await addDoc(collection(db,"affiliateOffers"),{...data,createdAt:serverTimestamp()});
-    say("affiliateMessage","Recommendation saved."); resetAffiliate(); await loadAffiliates();
-  } catch(error){say("affiliateMessage",`Could not save: ${error.message}`);}
-  finally{button.disabled=false;}
-});
+  feedCache = (async () => {
+    try {
+      const [adsSnap, offersSnap] = await Promise.all([
+        getDocs(query(
+          collection(db, "advertisements"),
+          where("active", "==", true),
+          where("position", "==", "in_article")
+        )),
+        getDocs(query(
+          collection(db, "affiliateOffers"),
+          where("active", "==", true)
+        ))
+      ]);
+
+      return {
+        ads: adsSnap.docs
+          .map(d => ({ id: d.id, ...d.data() }))
+          .filter(isLive),
+
+        offers: offersSnap.docs.map(d => ({
+          id: d.id,
+          ...d.data()
+        }))
+      };
+    } catch (error) {
+      console.error("Promotion loading error:", error);
+      feedCache = null;
+      return { ads: [], offers: [] };
+    }
+  })();
+
+  return feedCache;
+}
+
+export async function displayAds(placement) {
+  const container = document.getElementById("ad-" + placement);
+  if (!container) return;
+
+  try {
+    const snap = await getDocs(query(
+      collection(db, "advertisements"),
+      where("active", "==", true),
+      where("position", "==", placement)
+    ));
+
+    const ads = snap.docs
+      .map(d => d.data())
+      .filter(isLive);
+
+    if (!ads.length) return;
+
+    container.replaceChildren();
+
+    ads.forEach(ad => {
+      const card = document.createElement("article");
+      card.className = "public-advertisement";
+
+      const label = document.createElement("span");
+      label.className = "ad-label";
+      label.textContent = "ADVERTISEMENT";
+
+      const heading = document.createElement("h3");
+      heading.textContent = ad.business || ad.title || "Sponsored";
+
+      card.append(label, heading);
+
+      if (ad.imageUrl) {
+        const img = document.createElement("img");
+        img.src = ad.imageUrl;
+        img.alt = ad.title || "Advertisement";
+        img.loading = "lazy";
+        img.style.width = "100%";
+        img.onerror = () => img.remove();
+        card.appendChild(img);
+      }
+
+      if (ad.description) {
+        const p = document.createElement("p");
+        p.textContent = ad.description;
+        card.appendChild(p);
+      }
+
+      if (ad.link) {
+        const link = document.createElement("a");
+        link.href = ad.link;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer sponsored";
+        link.textContent = ad.title || "Visit advertiser →";
+        card.appendChild(link);
+      }
+
+      container.appendChild(card);
+    });
+  } catch (error) {
+    console.error("Advertisement loading error:", error);
+  }
+}
