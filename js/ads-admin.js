@@ -29,6 +29,12 @@ function resetAdForm() {
   $("adId").value = "";
   convertingRequestId = null;
   $("adActive").checked = true;
+
+if ($("adType")) $("adType").value = "direct";
+if ($("adNetwork")) $("adNetwork").value = "";
+if ($("adSenseClient")) $("adSenseClient").value = "";
+if ($("adSenseSlot")) $("adSenseSlot").value = "";
+
   $("adFormHeading").textContent = "➕ Create advertisement";
   $("adSaveBtn").textContent = "Publish advertisement →";
   message("");
@@ -161,6 +167,9 @@ async function prepareAdvertisementFromRequest(id) {
     $("adImageUrl").value = r.imageUrl || "";
     $("adLink").value = r.targetUrl || "";
     $("adPosition").value = r.position === "sidebar" ? "sidebar" : "top";
+
+if ($("adType")) $("adType").value = "direct";
+if ($("adNetwork")) $("adNetwork").value = "";
     const today = new Date();
     const plus30 = new Date(today); plus30.setDate(plus30.getDate() + 30);
     const toInput = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
